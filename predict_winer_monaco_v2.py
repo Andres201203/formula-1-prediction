@@ -82,6 +82,22 @@ def best_quali_time(row):
     return min(vals) if vals else np.nan
 
 
+def quali_best_times(quali_session):
+    """Map driver abbreviation -> best qualifying lap (s) from the Q session.
+
+    The qualifying times are NOT carried on the Race results object (they come
+    back as NaT there), so they must be read from the Qualifying session.
+    """
+    if quali_session is None or quali_session.results is None:
+        return {}
+    qr = quali_session.results
+    return {
+        r["Abbreviation"]: best_quali_time(r)
+        for _, r in qr.iterrows()
+        if pd.notna(best_quali_time(r))
+    }
+
+
 def summarize_weather(session):
     """Mean conditions + wet flag for a session."""
     out = {"AirTemp": np.nan, "TrackTemp": np.nan, "Humidity": np.nan,
@@ -155,7 +171,8 @@ def build_dataset(seasons):
             quali = load_session_safe(year, rnd, "Q")
 
             res = race.results.copy()
-            res["best_q"] = res.apply(best_quali_time, axis=1)
+            qtimes = quali_best_times(quali)
+            res["best_q"] = res["Abbreviation"].map(qtimes)
             pole = res["best_q"].min(skipna=True)
 
             race_w = summarize_weather(race)
