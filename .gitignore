@@ -2,4 +2,5 @@ f1_cache/
 __pycache__/
 *.pyc
 monaco_dataset.parquet
+monaco_dataset.pkl
 build_v2.log

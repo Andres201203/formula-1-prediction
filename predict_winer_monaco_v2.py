@@ -41,7 +41,7 @@ warnings.filterwarnings("ignore")
 # Config
 # ----------------------------------------------------------------------------
 CACHE_DIR = "f1_cache"
-DATASET_PATH = "monaco_dataset.parquet"
+DATASET_PATH = "monaco_dataset.pkl"
 SEASONS = [2023, 2024, 2025]
 TARGET_YEAR = 2025
 TARGET_GP = "Monaco"
@@ -86,14 +86,17 @@ def summarize_weather(session):
     """Mean conditions + wet flag for a session."""
     out = {"AirTemp": np.nan, "TrackTemp": np.nan, "Humidity": np.nan,
            "WindSpeed": np.nan, "was_wet": np.nan}
-    if session is None or session.weather_data is None or len(session.weather_data) == 0:
-        return out
-    w = session.weather_data
-    out["AirTemp"] = w["AirTemp"].mean()
-    out["TrackTemp"] = w["TrackTemp"].mean()
-    out["Humidity"] = w["Humidity"].mean()
-    out["WindSpeed"] = w["WindSpeed"].mean()
-    out["was_wet"] = float(bool(w["Rainfall"].any()))
+    try:
+        w = session.weather_data
+        if w is None or len(w) == 0:
+            return out
+        out["AirTemp"] = w["AirTemp"].mean()
+        out["TrackTemp"] = w["TrackTemp"].mean()
+        out["Humidity"] = w["Humidity"].mean()
+        out["WindSpeed"] = w["WindSpeed"].mean()
+        out["was_wet"] = float(bool(w["Rainfall"].any()))
+    except Exception:
+        pass
     return out
 
 
@@ -135,7 +138,7 @@ def build_dataset(seasons):
     """One row per driver-race across the given seasons (cached to parquet)."""
     if os.path.exists(DATASET_PATH):
         print(f"Loading cached dataset: {DATASET_PATH}")
-        return pd.read_parquet(DATASET_PATH)
+        return pd.read_pickle(DATASET_PATH)
 
     rows = []
     for year in seasons:
@@ -192,7 +195,7 @@ def build_dataset(seasons):
             print(f"  {year} R{rnd:>2} {gp:<28} drivers={len(res)}")
 
     df = pd.DataFrame(rows)
-    df.to_parquet(DATASET_PATH, index=False)
+    df.to_pickle(DATASET_PATH)
     print(f"Saved dataset: {DATASET_PATH}  ({len(df)} rows)")
     return df
 
