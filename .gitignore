@@ -1,3 +1,5 @@
 f1_cache/
 __pycache__/
 *.pyc
+monaco_dataset.parquet
+build_v2.log
