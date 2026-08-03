@@ -1,0 +1,12 @@
+# FastF1 downloaded session cache
+f1_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

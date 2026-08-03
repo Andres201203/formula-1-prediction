@@ -24,7 +24,7 @@ laps_2024 = session_2024.laps[["Driver", "LapTime"]].copy()
 laps_2024.dropna(subset=["LapTime"], inplace=True)
 laps_2024["LapTime (s)"] = laps_2024["LapTime"].dt.total_seconds()
 
-#load fasrF1 2025 Australian GP Qualifying
+# Load FastF1 2025 Australian GP qualifying
 session_2025 = fastf1.get_session(2025, "australia", "Q")  # Changed to "Q" for Qualifying
 session_2025.load()
 

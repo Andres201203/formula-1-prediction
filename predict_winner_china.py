@@ -9,7 +9,7 @@ from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 # Enable fastf1 cache
 fastf1.Cache.enable_cache("f1_cache")
 
-# Load fastF1 2024 Australian GP race
+# Load FastF1 2024 Chinese GP race
 session_2024 = fastf1.get_session(2024, "china", "R")  
 session_2024.load()
 
@@ -18,7 +18,7 @@ laps_2024 = session_2024.laps[["Driver", "LapTime"]].copy()
 laps_2024.dropna(subset=["LapTime"], inplace=True)
 laps_2024["LapTime (s)"] = laps_2024["LapTime"].dt.total_seconds()
 
-#load fasrF1 2025 Australian GP Qualifying
+# Load FastF1 2025 Chinese GP qualifying
 session_2025 = fastf1.get_session(2025, "China", "Q")  
 session_2025.load()
 
@@ -45,7 +45,7 @@ if X.shape[0] == 0:
 # Split the data into training and testing sets
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=39)
 
-# use gradient bosting adn random forest 
+# Use gradient boosting and random forest 
 models = {
     "Gradient Boosting": GradientBoostingRegressor(
     n_estimators=300,
