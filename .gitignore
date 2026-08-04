@@ -1,4 +1,10 @@
-# FastF1 downloaded session cache
+# Cached raw API responses — regenerate with scripts/1_build_dataset.py
+data/raw/
+
+# Trained model artifacts — regenerate with scripts/2_train.py
+models/*.joblib
+
+# FastF1 telemetry cache (used only by the legacy notebooks)
 f1_cache/
 
 # Python
@@ -7,6 +13,7 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.pytest_cache/
 
 # OS
 .DS_Store
